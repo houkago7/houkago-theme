@@ -1,0 +1,66 @@
+houkago-theme
+Copyright (c) 2026 houkago7
+
+This repository has three parts under different terms.
+
+
+1. ARTWORK - all rights reserved
+
+The Houkago-sou (ほうかご荘) characters and every drawing of them in this
+repository are Copyright (c) 2026 houkago7. All rights reserved. The artwork
+is the whole of these two files:
+
+  hooks/hetauma.ts         (the characters, as SVG path data)
+  .claude-plugin/icon.png  (the plugin's icon)
+
+You may use the artwork only as part of this plugin, to change the look of
+your own Claude apps. Unless houkago7 gives written permission, you may not
+extract, copy, redistribute, sell or modify the artwork, or use it in any
+other work.
+
+This does not limit the copies that installing and running the plugin make,
+what GitHub's Terms of Service let other users do with this public repository
+on GitHub (such as viewing and forking it there), or the display of the icon
+in a plugin directory that lists this plugin.
+
+（日本語の要約）ほうかご荘のキャラクターの絵（hooks/hetauma.ts と
+.claude-plugin/icon.png の 2 つのファイル全体）の著作権は houkago7 に
+あります。このプラグインで自分の Claude の見た目を変えるためだけに使えます。
+houkago7 の書面の許可がない限り、絵を取り出す・写す・配る・売る・作り変える・
+ほかの作品に使うことはできません。プラグインを入れて動かすときの複製、
+GitHub の規約で認められた閲覧やフォーク、プラグインの一覧でのアイコンの表示は
+この限りではありません。
+
+
+2. CODE - MIT License
+
+Everything else in this repository, except the artwork files named in part 1
+and the files named in part 3, is under the MIT License:
+
+Copyright (c) 2026 houkago7
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+3. THIRD-PARTY FILES
+
+hooks/make-colors.js and hooks/make-colors.d.ts come unchanged from the kit
+that Claude Code provides for writing mods, whose header asks each mod to copy
+them as they are. They are not covered by this license; Anthropic's terms for
+Claude Code apply to them.

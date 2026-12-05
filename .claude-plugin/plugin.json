@@ -1,0 +1,9 @@
+{
+  "name": "houkago-theme",
+  "version": "1.0.0",
+  "description": "Houkago-sou (ほうかご荘) themes for the Claude desktop app: a notebook, a sunset, a starry night, a blackboard and a lamp-lit page, with the seven residents in the corner. Switch with /kisekae.",
+  "author": { "name": "houkago7" },
+  "homepage": "https://github.com/houkago7/houkago-theme",
+  "repository": "https://github.com/houkago7/houkago-theme",
+  "types": "./types/index.d.ts"
+}

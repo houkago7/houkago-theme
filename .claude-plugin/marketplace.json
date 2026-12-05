@@ -1,0 +1,12 @@
+{
+  "name": "houkago7",
+  "owner": { "name": "houkago7" },
+  "description": "Houkago-sou (ほうかご荘) themes for the Claude apps.",
+  "plugins": [
+    {
+      "name": "houkago-theme",
+      "source": "./",
+      "description": "Houkago-sou (ほうかご荘) themes for the Claude desktop app. Switch with /kisekae."
+    }
+  ]
+}
