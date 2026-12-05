@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register, ThemeMessageRule, ThemeSetArgs, ThemeStyle } from 'claude-code'
+import type { EngineInterface, Register, ThemeMessageRule, ThemeSetArgs, ThemeStyle, Timer } from 'claude-code'
 
 import type { Font, Layout, Look, Size } from '../types'
 import { makeColors } from './make-colors.js'
@@ -335,9 +335,48 @@ const paint = async ($: EngineInterface, which: Drawn): Promise<string> => {
   return ' (the app did not accept this theme)'
 }
 
+// ---- Following a choice made in another session ----
+// The backdrop covers the whole window, but colors and message styles are each session's own: a session
+// whose person ran /kisekae elsewhere checks the shared settings every few seconds and sets the same look.
+// A local read, no network and no model.
+
+const FOLLOW_MS = 3000
+/** The settings this session last set (module state: a reload starts over at session.start) */
+let applied = ''
+let follow: Timer | undefined
+
+const settingsNow = async ($: EngineInterface) =>
+  [await read($, look), await read($, font), await read($, size), await read($, layout)].join('|')
+
+/** Sets this session to the shared settings when another session changed them */
+const catchUp = async ($: EngineInterface) => {
+  const before = applied
+  await loadShared($)
+  const now = await settingsNow($)
+  if (now === before) {
+    return
+  }
+  applied = now
+  const which = await read($, look)
+  if (which === 'off') {
+    // The person took the theme off in another session: take ours off here too, where one of ours stood
+    if (before && !before.startsWith('off|')) {
+      try {
+        await $.theme.clear()
+      } catch (error) {
+        $.ui.log(`houkago-theme: ${String(error)}`, { to: 'debug' })
+      }
+    }
+
+    return
+  }
+  await paint($, which)
+}
+
 /** Applies what the person just chose and keeps it for every session. Answers the line to show */
 const choose = async ($: EngineInterface): Promise<string> => {
   await saveShared($)
+  applied = await settingsNow($)
   const which = await read($, look)
   if (which === 'off') {
     // Only on the person's ask: a clear wipes whatever theme stands, another plugin's too
@@ -372,6 +411,11 @@ export const register: Register = on => {
     if (which !== 'off') {
       await paint($, which)
     }
+    applied = await settingsNow($)
+    follow?.cancel()
+    follow = $.clock.every(FOLLOW_MS, () => {
+      catchUp($).catch(error => $.ui.log(`houkago-theme: ${String(error)}`, { to: 'debug' }))
+    })
 
     return result
   })

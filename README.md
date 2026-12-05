@@ -9,7 +9,7 @@ Themes for the Claude desktop app, starring the seven residents of Houkago-sou (
 - Changes the colors and background of the Claude **desktop app**. The terminal looks the same as before.
 - Draws your messages as sticky notes held on with tape and sets the font family. No sound.
 - A theme covers the whole window, split views included.
-- Your choice is kept on your computer, so new sessions open with the same look.
+- Your choice is kept on your computer, so new sessions open with the same look, and your other open sessions switch to it within a few seconds.
 - On a narrow window the residents shrink so all seven stay on screen. With animations turned off in your system settings, nothing moves.
 - It only changes how the app looks. It reads none of your files, sends nothing over the network and calls no model.
 
@@ -82,7 +82,7 @@ The code is under the MIT License, except two files copied from the Claude Code 
 - Claude の**デスクトップアプリ**の色と背景を変えます。ターミナルの見た目は変わりません。
 - こちらのメッセージをテープで留めた付箋にし、文字の系統も変えます。音は出ません。
 - テーマはアプリの画面全体（分割した画面も）にかかります。
-- 選んだテーマはこのパソコンに覚えておくので、新しいセッションも同じ見た目で始まります。
+- 選んだテーマはこのパソコンに覚えておくので、新しいセッションも同じ見た目で始まります。開いているほかのセッションも、数秒で同じ見た目に切り替わります。
 - 画面が細いときは、7 人が全員収まるように小さくなります。パソコンの設定でアニメーションをオフにしていると、何も動きません。
 - 変えるのは見た目だけです。あなたのファイルを読んだり、外に何かを送ったり、AI を呼んだりはしません。
 

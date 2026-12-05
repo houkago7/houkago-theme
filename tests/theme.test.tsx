@@ -1,4 +1,4 @@
-import { expect, test } from 'claude-code/testing'
+import { expect, mock, test } from 'claude-code/testing'
 
 import { UNPAINTED } from '../hooks/register'
 import { sceneId, sceneOf } from '../hooks/scenes'
@@ -34,6 +34,46 @@ test('every backdrop is shapes only and short enough for the desktop app', () =>
   for (const loose of ['note-m', 'note-M-r', 'note-m-r-x', 'note-m-x', '-m-r']) {
     expect({ loose, scene: sceneOf(loose) }).toEqual({ loose, scene: undefined })
   }
+})
+
+test('an open session follows a choice made in another session within a few seconds', async ($, on) => {
+  const clock = mock.clock(on)
+  type Sent = { backdrop?: { scene?: string } }
+  const sets: Sent[] = []
+  let clears = 0
+  let saved: Record<string, unknown> = { look: 'note', font: 'auto', size: 'M', layout: 'right' }
+  on('store.get', () => ({ value: saved }))
+  on('store.set', () => ({ value: undefined }))
+  on('theme.set', (_, e) => {
+    sets.push(e as Sent)
+
+    return { value: { isDrawn: true, requestId: 'r' } } as const
+  })
+  on('theme.clear', () => {
+    clears += 1
+
+    return { value: { isDrawn: false, requestId: 'r', reason: 'cleared' } } as never
+  })
+  on('command.register', () => ({ value: { command: 'kisekae' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  expect(sets.at(-1)?.backdrop?.scene).toBe('note-m-r')
+
+  // Another session switches to night
+  saved = { look: 'yoru', font: 'auto', size: 'M', layout: 'right' }
+  await clock.advance(3000)
+  expect(sets.at(-1)?.backdrop?.scene).toBe('yoru-m-r')
+
+  // Nothing changed: nothing is set again
+  const count = sets.length
+  await clock.advance(9000)
+  expect(sets.length).toBe(count)
+
+  // Another session takes the theme off: this one takes it off too, once
+  saved = { look: 'off', font: 'auto', size: 'M', layout: 'right' }
+  await clock.advance(6000)
+  expect(clears).toBe(1)
+  expect(sets.length).toBe(count)
 })
 
 test('a new session starts with the settings chosen in another session ($.store)', async ($, on) => {
